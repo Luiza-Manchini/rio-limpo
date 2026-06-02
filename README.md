@@ -2,6 +2,11 @@
 
 Rio Limpo e um jogo web de coleta e separacao de lixo no rio. A interface geral usa HTML, CSS e JavaScript, enquanto a area principal do rio usa Phaser.js para renderizar o fundo, os lixos, animacoes, arraste e feedbacks visuais.
 
+## Jogue online
+
+- GitHub Pages: https://luiza-manchini.github.io/rio-limpo/
+- Repositorio: https://github.com/Luiza-Manchini/rio-limpo
+
 ## Tecnologias usadas
 
 - HTML5
@@ -10,7 +15,9 @@ Rio Limpo e um jogo web de coleta e separacao de lixo no rio. A interface geral 
 - Phaser.js via CDN
 - LocalStorage para ranking local
 
-## Como rodar com Live Server
+## Como rodar localmente
+
+### Com Live Server
 
 1. Abra a pasta do projeto no VS Code.
 2. Instale a extensao Live Server, se ainda nao tiver.
@@ -18,7 +25,7 @@ Rio Limpo e um jogo web de coleta e separacao de lixo no rio. A interface geral 
 4. Escolha "Open with Live Server".
 5. O jogo abrira no navegador.
 
-## Como rodar pelo terminal
+### Pelo terminal
 
 Na pasta do projeto, execute:
 
@@ -48,12 +55,27 @@ rio-limpo/
     backgrounds/
       river-clean.png
 
+    game/
+      game-river-clean.png
+      game-river-clean-1118x930.png
+
     trash/
-      paper.png
-      plastic.png
       glass.png
-      metal.png
-      organic.png
+      metal1.png
+      metal2.png
+      metal3.png
+      organico1.png
+      organico2.png
+      organico3.png
+      papel1.png
+      papel2.png
+      papel3.png
+      plastico1.png
+      plastico2.png
+      plastico3.png
+      vidro1.png
+      vidro2.png
+      vidro3.png
 
     lixeiras_padronizadasNOVO/
       papel.png
