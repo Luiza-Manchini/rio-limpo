@@ -29,7 +29,7 @@ body {
   color: var(--ink);
   background-image:
     linear-gradient(rgba(19, 38, 16, 0.14), rgba(19, 38, 16, 0.22)),
-    url("assets/bg-page.png");
+    url("assets/bg-page.webp");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -537,6 +537,107 @@ h1 span {
 
 .ranking-list li.empty-ranking::before {
   content: none;
+}
+
+.auth-dialog {
+  width: min(420px, calc(100% - 28px));
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+}
+
+.auth-dialog::backdrop {
+  background: rgba(20, 12, 6, 0.68);
+}
+
+.auth-card {
+  padding: 18px;
+  background:
+    linear-gradient(90deg, rgba(117, 70, 28, 0.1), transparent 28%, rgba(117, 70, 28, 0.1)),
+    var(--paper-bg);
+  border: 5px solid var(--wood-dark);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--paper-light),
+    0 12px 0 rgba(43, 24, 13, 0.34);
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.auth-card p {
+  margin: 0 0 14px;
+  color: #68401e;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.auth-card label {
+  display: block;
+  margin: 10px 0 6px;
+  color: #442817;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 11px 12px;
+  color: #2b180d;
+  background: #fff0c3;
+  border: 4px solid #5b3518;
+  border-radius: 7px;
+  outline: none;
+  box-shadow: inset 3px 3px 0 rgba(73, 42, 17, 0.12);
+  font-weight: 900;
+}
+
+.auth-card input:focus {
+  border-color: #2e7434;
+  box-shadow:
+    inset 3px 3px 0 rgba(73, 42, 17, 0.12),
+    0 0 0 4px #ffe66b;
+}
+
+.auth-error {
+  min-height: 18px;
+  margin-top: 10px;
+  color: #8d2a22;
+}
+
+.auth-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.auth-actions button {
+  min-height: 42px;
+  padding: 8px 10px;
+  color: #fff6c7;
+  background: linear-gradient(180deg, var(--green-light) 0 42%, var(--green) 42% 100%);
+  border: 4px solid #244c17;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 248, 194, 0.32),
+    0 5px 0 #19350f;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.auth-actions .auth-cancel {
+  background: linear-gradient(180deg, #f08a65 0 42%, var(--red) 42% 100%);
+  border-color: #8d2a22;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 248, 194, 0.24),
+    0 5px 0 #641b17;
 }
 
 .pop-score {

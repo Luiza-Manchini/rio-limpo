@@ -5,10 +5,10 @@
   const FEEDBACK_BASE = `${ASSET_BASE}/ui-feedback`;
   const TRASH_BASE_SIZE = 84;
   const ROUND_DURATION_MS = 45000;
-  const INITIAL_SPAWN_DELAY = 1900;
-  const FINAL_SPAWN_DELAY = 850;
-  const INITIAL_ACTIVE_TRASH_LIMIT = 3;
-  const FINAL_ACTIVE_TRASH_LIMIT = 8;
+  const INITIAL_SPAWN_DELAY = 0;
+  const FINAL_SPAWN_DELAY = 420;
+  const INITIAL_ACTIVE_TRASH_LIMIT = 5;
+  const FINAL_ACTIVE_TRASH_LIMIT = 12;
 
   const fallbackController = {
     startRound() {},
@@ -33,7 +33,7 @@
       points: 5,
       weight: 0.95,
       speed: 58,
-      scale: 0.85,
+      scale: 0.51,
       feedback: "score_5",
       label: "Papel"
     },
@@ -43,7 +43,7 @@
       points: 8,
       weight: 0.85,
       speed: 54,
-      scale: 0.88,
+      scale: 0.55,
       feedback: "score_8",
       label: "Plastico"
     },
@@ -53,7 +53,7 @@
       points: 10,
       weight: 0.75,
       speed: 50,
-      scale: 0.86,
+      scale: 0.56,
       feedback: "score_10",
       label: "Organico"
     },
@@ -63,7 +63,7 @@
       points: 12,
       weight: 0.65,
       speed: 47,
-      scale: 0.82,
+      scale: 0.55,
       feedback: "score_12",
       label: "Vidro"
     },
@@ -73,23 +73,42 @@
       points: 15,
       weight: 0.45,
       speed: 44,
-      scale: 0.78,
+      scale: 0.65,
       feedback: "score_15",
       label: "Metal"
     }
   };
 
+  const trashSpriteScales = {
+    papel1: 0.45,
+    papel2: 0.60,
+    papel3: 0.60,
+    plastico1: 0.82,
+    plastico2: 0.55,
+    plastico3: 0.72,
+    organico1: 0.45,
+    organico2: 0.45,
+    organico3: 0.60,
+    glass: 0.45,
+    vidro1: 0.45,
+    vidro2: 0.72,
+    vidro3: 0.60,
+    metal1: 0.60,
+    metal2: 0.45,
+    metal3: 0.45
+  };
+
   const feedbackFiles = {
-    score_5: `${FEEDBACK_BASE}/+5.png`,
-    score_8: `${FEEDBACK_BASE}/+8.png`,
-    score_10: `${FEEDBACK_BASE}/+10.png`,
-    score_12: `${FEEDBACK_BASE}/+12.png`,
-    score_15: `${FEEDBACK_BASE}/+15.png`,
-    combo_x2: `${FEEDBACK_BASE}/combo_x2.png`,
-    combo_x3: `${FEEDBACK_BASE}/combo_x3.png`,
-    modo_rio_limpo: `${FEEDBACK_BASE}/modo_rio_limpo.png`,
-    erro_minus5: `${FEEDBACK_BASE}/erro_-5.png`,
-    perdido_minus2: `${FEEDBACK_BASE}/perdido_-2.png?v=20260601-6`
+    score_5: `${FEEDBACK_BASE}/+5.webp`,
+    score_8: `${FEEDBACK_BASE}/+8.webp`,
+    score_10: `${FEEDBACK_BASE}/+10.webp`,
+    score_12: `${FEEDBACK_BASE}/+12.webp`,
+    score_15: `${FEEDBACK_BASE}/+15.webp`,
+    combo_x2: `${FEEDBACK_BASE}/combo_x2.webp`,
+    combo_x3: `${FEEDBACK_BASE}/combo_x3.webp`,
+    modo_rio_limpo: `${FEEDBACK_BASE}/modo_rio_limpo.webp`,
+    erro_minus5: `${FEEDBACK_BASE}/erro_-5.webp`,
+    perdido_minus2: `${FEEDBACK_BASE}/perdido_-2.webp?v=20260601-6`
   };
 
   const RIVER_TRACK = [
@@ -122,10 +141,10 @@
     }
 
     preload() {
-      this.load.image("river_clean", `${ASSET_BASE}/backgrounds/river-clean.png`);
+      this.load.image("river_clean", `${ASSET_BASE}/backgrounds/river-clean.webp`);
       Object.values(trashConfig).forEach((config) => {
         config.sprites.forEach((sprite) => {
-          this.load.image(sprite, `${ASSET_BASE}/trash/${sprite}.png`);
+          this.load.image(sprite, `${ASSET_BASE}/trash/${sprite}.webp`);
         });
       });
       Object.entries(feedbackFiles).forEach(([key, path]) => {
@@ -160,14 +179,14 @@
         const mark = this.add.ellipse(
           Phaser.Math.Between(210, 510),
           Phaser.Math.Between(0, GAME_HEIGHT),
-          Phaser.Math.Between(18, 52),
           Phaser.Math.Between(4, 9),
+          Phaser.Math.Between(18, 52),
           0xcff8f0,
           0.12
         );
 
         mark.setDepth(2);
-        mark.setAngle(Phaser.Math.Between(-12, 12));
+        mark.setAngle(Phaser.Math.Between(-6, 6));
         mark.setData("speed", Phaser.Math.FloatBetween(18, 34));
         mark.setData("phase", Phaser.Math.FloatBetween(0, Math.PI * 2));
         this.waterMarks.push(mark);
@@ -285,9 +304,9 @@
       const sprite = Phaser.Utils.Array.GetRandom(config.sprites);
       const speedBonus = this.getSpeedBonus();
       const wobbleOffset = Phaser.Math.FloatBetween(0, Math.PI * 2);
-      const riverLane = Phaser.Math.FloatBetween(-0.82, 0.82);
-      const y = Phaser.Math.Between(-92, -56);
-      const x = this.getRiverFloatX(y, config, riverLane);
+      const riverLane = Phaser.Math.FloatBetween(-0.88, 0.88);
+      const y = Phaser.Math.Between(-118, -54);
+      const x = this.getRiverFloatX(y, config, riverLane, sprite);
       const trash = this.add.image(x, y, sprite);
       const shadow = this.add.ellipse(x, y + 24, 58, 14, 0x1f1107, 0.28);
 
@@ -347,10 +366,14 @@
 
     fitTrashSprite(trash, config, sprite) {
       const source = this.textures.get(sprite).getSourceImage();
-      const targetSize = TRASH_BASE_SIZE * config.scale;
+      const targetSize = TRASH_BASE_SIZE * this.getTrashScale(config, sprite);
       const scale = Math.min(targetSize / source.width, targetSize / source.height);
 
       trash.setScale(scale);
+    }
+
+    getTrashScale(config, sprite) {
+      return trashSpriteScales[sprite] || config.scale;
     }
 
     update(time, delta) {
@@ -395,7 +418,7 @@
       const seconds = delta / 1000;
       const config = trashConfig[trash.getData("type")];
       const nextY = trash.y + trash.getData("speed") * seconds;
-      const riverX = this.getRiverFloatX(nextY, config, trash.getData("riverLane"));
+      const riverX = this.getRiverFloatX(nextY, config, trash.getData("riverLane"), trash.getData("sprite"));
       const wobble = Math.sin(time * 0.003 + trash.getData("wobbleOffset")) * trash.getData("wobbleAmplitude");
 
       trash.y = nextY;
@@ -646,11 +669,11 @@
       };
     }
 
-    getRiverFloatX(y, config, lane) {
+    getRiverFloatX(y, config, lane, sprite) {
       const sample = this.getRiverSample(y);
       const centerX = sample.center * GAME_WIDTH;
       const padding = 22;
-      const itemWidth = TRASH_BASE_SIZE * config.scale;
+      const itemWidth = TRASH_BASE_SIZE * this.getTrashScale(config, sprite);
       const halfWidth = Math.max(sample.halfWidth * GAME_WIDTH, itemWidth / 2 + padding + 2);
       const minX = centerX - halfWidth + itemWidth / 2 + padding;
       const maxX = centerX + halfWidth - itemWidth / 2 - padding;
