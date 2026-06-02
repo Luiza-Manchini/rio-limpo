@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌎 Rio Limpo: Desafio ODS</title>
+  <link rel="stylesheet" href="style.css?v=20260601-6">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="arcade-hero" aria-labelledby="game-title">
+      <div class="hero-copy">
+        <p class="kicker">Tecnologia com proposito</p>
+        <h1 id="game-title"><span>Rio</span> Limpo</h1>
+        <p class="subtitle">Recicle rapido, salve o rio e entre no ranking local.</p>
+      </div>
+    </header>
+
+    <section class="play-layout">
+      <section class="game-card" aria-label="Area do jogo">
+        <div class="message-bar" id="message-bar">Digite seu nome e clique em jogar.</div>
+
+        <div class="river-stage" id="game-container" aria-label="Rio com lixos para coletar"></div>
+
+        <div class="bins" id="bins" aria-label="Lixeiras de reciclagem">
+          <button class="bin paper" type="button" data-type="paper" data-category="papel" aria-label="Papel">
+            <img src="assets/lixeiras_padronizadasNOVO/papel.png" alt="Lixeira de papel">
+          </button>
+          <button class="bin plastic" type="button" data-type="plastic" data-category="plastico" aria-label="Plastico">
+            <img src="assets/lixeiras_padronizadasNOVO/plastico.png" alt="Lixeira de plastico">
+          </button>
+          <button class="bin glass" type="button" data-type="glass" data-category="vidro" aria-label="Vidro">
+            <img src="assets/lixeiras_padronizadasNOVO/vidro.png" alt="Lixeira de vidro">
+          </button>
+          <button class="bin metal" type="button" data-type="metal" data-category="metal" aria-label="Metal">
+            <img src="assets/lixeiras_padronizadasNOVO/metal.png" alt="Lixeira de metal">
+          </button>
+          <button class="bin organic" type="button" data-type="organic" data-category="organico" aria-label="Organico">
+            <img src="assets/lixeiras_padronizadasNOVO/organico.png" alt="Lixeira de organico">
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Painel do jogo">
+        <form class="start-card panel-card" id="start-form">
+          <label for="player-name">Nome do jogador</label>
+          <div class="start-row">
+            <input id="player-name" name="player-name" type="text" maxlength="18" autocomplete="off" placeholder="Digite seu nome" required>
+            <button type="submit">Jogar</button>
+          </div>
+        </form>
+
+        <section class="status-card panel-card" aria-label="Status da rodada">
+          <div class="hud">
+            <div class="hud-item player-stat">
+              <span>Jogador</span>
+              <strong id="current-player">---</strong>
+            </div>
+            <div class="hud-item timer-stat">
+              <span>Tempo</span>
+              <strong id="timer">45</strong>
+            </div>
+            <div class="hud-item score-stat">
+              <span>Pontos</span>
+              <strong id="score">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <div class="rules-card panel-card" aria-label="Regras de pontuacao">
+          <strong>45 segundos</strong>
+          <span>Papel <b>+5</b></span>
+          <span>Plastico <b>+8</b></span>
+          <span>Organico <b>+10</b></span>
+          <span>Vidro <b>+12</b></span>
+          <span>Metal <b>+15</b></span>
+          <span class="penalty">Erro <b>-5</b></span>
+          <span class="penalty">Perdido <b>-2</b></span>
+        </div>
+
+        <section class="ranking-card panel-card" aria-labelledby="ranking-title">
+          <div class="ranking-head">
+            <div>
+              <span>Top jogadores</span>
+              <h2 id="ranking-title">Ranking Local</h2>
+            </div>
+            <button type="button" id="clear-ranking">Limpar</button>
+          </div>
+          <ol id="ranking-list" class="ranking-list"></ol>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script src="phaserGame.js?v=20260601-6"></script>
+  <script src="game.js?v=20260601-6"></script>
+</body>
+</html>
