@@ -24,19 +24,19 @@
 
         <div class="bins" id="bins" aria-label="Lixeiras de reciclagem">
           <button class="bin paper" type="button" data-type="paper" data-category="papel" aria-label="Papel">
-            <img src="assets/lixeiras_padronizadasNOVO/papel.png" alt="Lixeira de papel">
+            <img src="assets/lixeiras_padronizadasNOVO/papel.webp" alt="Lixeira de papel">
           </button>
           <button class="bin plastic" type="button" data-type="plastic" data-category="plastico" aria-label="Plastico">
-            <img src="assets/lixeiras_padronizadasNOVO/plastico.png" alt="Lixeira de plastico">
+            <img src="assets/lixeiras_padronizadasNOVO/plastico.webp" alt="Lixeira de plastico">
           </button>
           <button class="bin glass" type="button" data-type="glass" data-category="vidro" aria-label="Vidro">
-            <img src="assets/lixeiras_padronizadasNOVO/vidro.png" alt="Lixeira de vidro">
+            <img src="assets/lixeiras_padronizadasNOVO/vidro.webp" alt="Lixeira de vidro">
           </button>
           <button class="bin metal" type="button" data-type="metal" data-category="metal" aria-label="Metal">
-            <img src="assets/lixeiras_padronizadasNOVO/metal.png" alt="Lixeira de metal">
+            <img src="assets/lixeiras_padronizadasNOVO/metal.webp" alt="Lixeira de metal">
           </button>
           <button class="bin organic" type="button" data-type="organic" data-category="organico" aria-label="Organico">
-            <img src="assets/lixeiras_padronizadasNOVO/organico.png" alt="Lixeira de organico">
+            <img src="assets/lixeiras_padronizadasNOVO/organico.webp" alt="Lixeira de organico">
           </button>
         </div>
       </section>
@@ -91,6 +91,26 @@
       </aside>
     </section>
   </main>
+
+  <dialog class="auth-dialog" id="clear-ranking-dialog" aria-labelledby="clear-ranking-auth-title">
+    <form class="auth-card" id="clear-ranking-auth-form">
+      <h2 id="clear-ranking-auth-title">Limpar ranking</h2>
+      <p>Informe login e senha para apagar o ranking local.</p>
+
+      <label for="clear-ranking-login">Login</label>
+      <input id="clear-ranking-login" name="login" type="text" autocomplete="username" required>
+
+      <label for="clear-ranking-password">Senha</label>
+      <input id="clear-ranking-password" name="password" type="password" autocomplete="current-password" required>
+
+      <p class="auth-error" id="clear-ranking-auth-error" role="alert"></p>
+
+      <div class="auth-actions">
+        <button type="button" class="auth-cancel" id="cancel-clear-ranking-auth">Cancelar</button>
+        <button type="submit">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
   <script src="phaserGame.js?v=20260601-6"></script>

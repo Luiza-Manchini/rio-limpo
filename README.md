@@ -53,48 +53,48 @@ rio-limpo/
 
   assets/
     backgrounds/
-      river-clean.png
+      river-clean.webp
 
     game/
-      game-river-clean.png
-      game-river-clean-1118x930.png
+      game-river-clean.webp
+      game-river-clean-1118x930.webp
 
     trash/
-      glass.png
-      metal1.png
-      metal2.png
-      metal3.png
-      organico1.png
-      organico2.png
-      organico3.png
-      papel1.png
-      papel2.png
-      papel3.png
-      plastico1.png
-      plastico2.png
-      plastico3.png
-      vidro1.png
-      vidro2.png
-      vidro3.png
+      glass.webp
+      metal1.webp
+      metal2.webp
+      metal3.webp
+      organico1.webp
+      organico2.webp
+      organico3.webp
+      papel1.webp
+      papel2.webp
+      papel3.webp
+      plastico1.webp
+      plastico2.webp
+      plastico3.webp
+      vidro1.webp
+      vidro2.webp
+      vidro3.webp
 
     lixeiras_padronizadasNOVO/
-      papel.png
-      plastico.png
-      vidro.png
-      metal.png
-      organico.png
+      papel.webp
+      plastico.webp
+      vidro.webp
+      metal.webp
+      organico.webp
 
     ui-feedback/
-      +5.png
-      +8.png
-      +10.png
-      +12.png
-      +15.png
-      combo_x2.png
-      combo_x3.png
-      modo_rio_limpo.png
-      erro_-5.png
-      perdido_-2.png
+      +5.webp
+      +8.webp
+      +10.webp
+      +12.webp
+      +15.webp
+      combo_x2.webp
+      combo_x3.webp
+      modo_rio_limpo.webp
+      erro_-5.webp
+      perdido_-2.webp
 ```
 
 Alguns assets legados e referencias podem permanecer no projeto, mas os caminhos acima sao os usados pela versao atual do jogo.
@@ -121,4 +121,4 @@ Alguns assets legados e referencias podem permanecer no projeto, mas os caminhos
 
 ## Observacao sobre assets
 
-Os assets do jogo sao PNGs. Os lixos, lixeiras e feedbacks visuais devem ser carregados como imagens inteiras, sem recorte e sem substituicao por texto ou CSS puro. Os feedbacks em `assets/ui-feedback/` possuem transparencia e margem interna para aparecerem completos durante as animacoes.
+Os assets do jogo sao WebP. Os lixos, lixeiras e feedbacks visuais devem ser carregados como imagens inteiras, sem recorte e sem substituicao por texto ou CSS puro. Os feedbacks em `assets/ui-feedback/` possuem transparencia e margem interna para aparecerem completos durante as animacoes.

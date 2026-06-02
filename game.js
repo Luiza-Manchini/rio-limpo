@@ -1,6 +1,9 @@
 const ROUND_SECONDS = 45;
 const MAX_RANKING_ITEMS = 10;
 const RANKING_KEY = "rio-limpo-ranking";
+const START_SCROLL_EXTRA_OFFSET = 120;
+const CLEAR_RANKING_LOGIN = "admin";
+const CLEAR_RANKING_PASSWORD = "admin@2026";
 
 const comboFeedbackByStreak = {
   3: "combo_x2",
@@ -22,8 +25,15 @@ const currentPlayer = document.querySelector("#current-player");
 const timerDisplay = document.querySelector("#timer");
 const scoreDisplay = document.querySelector("#score");
 const messageBar = document.querySelector("#message-bar");
+const gameContainer = document.querySelector("#game-container");
 const rankingList = document.querySelector("#ranking-list");
 const clearRankingButton = document.querySelector("#clear-ranking");
+const clearRankingDialog = document.querySelector("#clear-ranking-dialog");
+const clearRankingAuthForm = document.querySelector("#clear-ranking-auth-form");
+const clearRankingLoginInput = document.querySelector("#clear-ranking-login");
+const clearRankingPasswordInput = document.querySelector("#clear-ranking-password");
+const clearRankingAuthError = document.querySelector("#clear-ranking-auth-error");
+const cancelClearRankingAuthButton = document.querySelector("#cancel-clear-ranking-auth");
 
 let playerName = "";
 let score = 0;
@@ -66,11 +76,31 @@ clearRankingButton.addEventListener("click", () => {
     return;
   }
 
-  if (confirm("Deseja limpar o ranking local?")) {
-    localStorage.removeItem(RANKING_KEY);
-    renderRanking();
-  }
+  openClearRankingDialog();
 });
+
+clearRankingAuthForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const login = clearRankingLoginInput.value.trim();
+  const password = clearRankingPasswordInput.value;
+
+  if (login !== CLEAR_RANKING_LOGIN || password !== CLEAR_RANKING_PASSWORD) {
+    clearRankingAuthError.textContent = "Login ou senha incorretos.";
+    clearRankingPasswordInput.value = "";
+    clearRankingPasswordInput.focus();
+    return;
+  }
+
+  localStorage.removeItem(RANKING_KEY);
+  renderRanking();
+  closeClearRankingDialog();
+  setMessage("Ranking local limpo.", "good");
+});
+
+cancelClearRankingAuthButton.addEventListener("click", closeClearRankingDialog);
+
+clearRankingDialog.addEventListener("close", resetClearRankingAuthForm);
 
 function startGame(name) {
   stopGameTimers();
@@ -88,7 +118,25 @@ function startGame(name) {
   setMessage("Rodada iniciada! Separe o lixo antes que ele va pela correnteza.", "good");
 
   phaserGame.startRound();
+  centerGameInViewport();
   countdownTimer = setInterval(tickCountdown, 1000);
+}
+
+function centerGameInViewport() {
+  if (!gameContainer) {
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    const rect = gameContainer.getBoundingClientRect();
+    const maxScrollY = Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
+    const targetY = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2 + START_SCROLL_EXTRA_OFFSET;
+
+    window.scrollTo({
+      top: Math.min(Math.max(targetY, 0), maxScrollY),
+      behavior: "smooth"
+    });
+  });
 }
 
 function tickCountdown() {
@@ -116,6 +164,37 @@ function finishGame() {
 function stopGameTimers() {
   clearInterval(countdownTimer);
   countdownTimer = null;
+}
+
+function openClearRankingDialog() {
+  resetClearRankingAuthForm();
+
+  if (typeof clearRankingDialog.showModal === "function") {
+    clearRankingDialog.showModal();
+    clearRankingLoginInput.focus();
+    return;
+  }
+
+  const login = prompt("Login para limpar o ranking:");
+  const password = prompt("Senha para limpar o ranking:");
+
+  if (login === CLEAR_RANKING_LOGIN && password === CLEAR_RANKING_PASSWORD) {
+    localStorage.removeItem(RANKING_KEY);
+    renderRanking();
+    setMessage("Ranking local limpo.", "good");
+    return;
+  }
+
+  setMessage("Login ou senha incorretos. Ranking mantido.", "bad");
+}
+
+function closeClearRankingDialog() {
+  clearRankingDialog.close();
+}
+
+function resetClearRankingAuthForm() {
+  clearRankingAuthForm.reset();
+  clearRankingAuthError.textContent = "";
 }
 
 function handleCorrectTrash(trash) {
