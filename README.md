@@ -18,7 +18,7 @@ O objetivo do projeto é divulgar e valorizar o produto desenvolvido, destacando
 - GitHub Pages: https://luiza-manchini.github.io/rio-limpo/
 - Repositório: https://github.com/Luiza-Manchini/rio-limpo
 
-## 👥 Equipe (Se Liga Nesses Devs)
+## 👥 Equipe 
 
 | Integrante | GitHub | LinkedIn |
 | :--- | :--- | :--- |
