@@ -1,13 +1,31 @@
 # Rio Limpo
 
-Rio Limpo e um jogo web de coleta e separacao de lixo no rio. A interface geral usa HTML, CSS e JavaScript, enquanto a area principal do rio usa Phaser.js para renderizar o fundo, os lixos, animacoes, arraste e feedbacks visuais.
+Rio Limpo é um jogo web de coleta e separação de lixo no rio. A interface geral usa HTML, CSS e JavaScript, enquanto a área principal do rio usa Phaser.js para renderizar o fundo, os lixos, animações, arraste e feedbacks visuais.
 
-## Jogue online
+O objetivo do projeto é divulgar e valorizar o produto desenvolvido, destacando a conscientização ambiental.
+
+## 💡 Pilares do Projeto
+
+* **Sustentabilidade:** O jogo promove a conscientização ambiental de forma ativa, desafiando o jogador a limpar o rio e aprender a separação correta de resíduos na reciclagem.
+* **Criatividade:** Unindo mecânicas dinâmicas de arrastar e soltar (drag and drop) com feedbacks visuais e sistema de combos para tornar o aprendizado sobre o meio ambiente divertido e engajador.
+
+## 🎮 Screenshot do Game
+
+![Rio Limpo Gameplay](assets/game/rio-limpo-tela.PNG)
+
+## 🕹️ Jogue online
 
 - GitHub Pages: https://luiza-manchini.github.io/rio-limpo/
-- Repositorio: https://github.com/Luiza-Manchini/rio-limpo
+- Repositório: https://github.com/Luiza-Manchini/rio-limpo
 
-## Tecnologias usadas
+## 👥 Equipe (Se Liga Nesses Devs)
+
+| Integrante | GitHub | LinkedIn |
+| :--- | :--- | :--- |
+| **Luiza Manchini** | [GitHub](https://github.com/Luiza-Manchini) | [LinkedIn](https://www.linkedin.com/in/luiza-manchini) |
+| **Lucas Fernando Cobra** | [GitHub](https://github.com/LucasCobraFatec) | [LinkedIn](www.linkedin.com/in/lucascobra) |
+
+## 🛠️ Tecnologias usadas
 
 - HTML5
 - CSS3
@@ -15,15 +33,15 @@ Rio Limpo e um jogo web de coleta e separacao de lixo no rio. A interface geral 
 - Phaser.js via CDN
 - LocalStorage para ranking local
 
-## Como rodar localmente
+## 🚀 Como rodar localmente
 
 ### Com Live Server
 
 1. Abra a pasta do projeto no VS Code.
-2. Instale a extensao Live Server, se ainda nao tiver.
-3. Clique com o botao direito no `index.html`.
+2. Instale a extensão Live Server, se ainda não tiver.
+3. Clique com o botão direito no `index.html`.
 4. Escolha "Open with Live Server".
-5. O jogo abrira no navegador.
+5. O jogo abrirá no navegador.
 
 ### Pelo terminal
 
